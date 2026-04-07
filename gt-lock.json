@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "branchId": "",
+  "entries": [
+    {
+      "fileId": "879f3a5f954ee8b75bf1e91f4ea9916b41c933e5beba7eb6362647a637c9c66d",
+      "versionId": "ee0715209f4efb855bd9da9baf557859a4fda0d20adf976de983ee970a7c1fd3",
+      "translations": {
+        "es": {
+          "updatedAt": "2026-04-07T02:31:24.153Z",
+          "fileName": "/Users/mossbryophyta/.openclaw/workspace/npm-downloads/public/locales/es.json",
+          "postProcessHash": "2b65dfd527f5ee70297f445f144c3810ac1758c1241f7bd59903b6776b4bc9ca"
+        },
+        "fr": {
+          "updatedAt": "2026-04-07T02:31:24.156Z",
+          "fileName": "/Users/mossbryophyta/.openclaw/workspace/npm-downloads/public/locales/fr.json",
+          "postProcessHash": "e0cb3246dfb9bf8a3fc64c314eceaf514de7960b29a18083e0d9b47e318a43e1"
+        },
+        "ja": {
+          "updatedAt": "2026-04-07T02:31:24.158Z",
+          "fileName": "/Users/mossbryophyta/.openclaw/workspace/npm-downloads/public/locales/ja.json",
+          "postProcessHash": "80f4547fa242160be5b7eef474fac9b84967fd5d685cba3413f769a13013b90a"
+        }
+      },
+      "fileName": "__INTERNAL_GT_TEMPLATE_NAME__",
+      "staged": false
+    }
+  ]
+}

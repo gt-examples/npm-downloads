@@ -1,0 +1,15 @@
+{
+  "defaultLocale": "en",
+  "locales": [
+    "en",
+    "es",
+    "ja",
+    "fr"
+  ],
+  "files": {
+    "gt": {
+      "output": "public/locales/[locale].json"
+    }
+  },
+  "_versionId": "ee0715209f4efb855bd9da9baf557859a4fda0d20adf976de983ee970a7c1fd3"
+}
