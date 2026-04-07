@@ -1,108 +1,99 @@
 import { T, Num, Var } from "gt-next";
-import { getGT } from "gt-next/server";
-import { getLatestData, getTotalDownloads, categorizePackage, categoryColors, categoryLabels, PackageCategory, getPackageSlug } from "@/lib/data";
-import { TopPackagesBar, PackageTreemap, CategoryBreakdown } from "@/components/Charts";
+import { fetchAllWeeklyDownloads, categorizePackage, categoryColors, categoryLabels, PackageCategory, getPackageSlug } from "@/lib/data";
+import { TopPackagesBar, CategoryBreakdown } from "@/components/Charts";
 import Link from "next/link";
 
 export default async function DashboardPage() {
-  const gt = await getGT();
-  const latestData = getLatestData();
-  const totalDownloads = getTotalDownloads();
-  const latestDate = latestData[0]?.date;
-  const packageCount = latestData.length;
+  const weeklyData = await fetchAllWeeklyDownloads();
+  const totalDownloads = weeklyData.reduce((sum, d) => sum + d.downloads, 0);
+  const packageCount = weeklyData.length;
 
-  // Category stats
   const catStats: Record<PackageCategory, { count: number; downloads: number }> = {
     core: { count: 0, downloads: 0 },
     framework: { count: 0, downloads: 0 },
     tooling: { count: 0, downloads: 0 },
     internal: { count: 0, downloads: 0 },
   };
-  latestData.forEach(d => {
+  weeklyData.forEach((d) => {
     const cat = categorizePackage(d.package);
     catStats[cat].count++;
-    catStats[cat].downloads += d.weekly_downloads;
+    catStats[cat].downloads += d.downloads;
   });
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {/* Hero stats */}
       <T>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-gray-900 rounded-xl p-6 border border-gray-800">
-            <p className="text-sm text-gray-400 uppercase tracking-wide">Total Weekly Downloads</p>
-            <p className="text-3xl font-bold text-white mt-2">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="rounded-xl p-6 bg-gray-50 border border-gray-200">
+            <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Total Weekly Downloads</p>
+            <p className="text-3xl font-bold text-gray-900 mt-2">
               <Num>{totalDownloads}</Num>
             </p>
-            <p className="text-xs text-gray-500 mt-1">7-day rolling window</p>
           </div>
-          <div className="bg-gray-900 rounded-xl p-6 border border-gray-800">
-            <p className="text-sm text-gray-400 uppercase tracking-wide">Packages Tracked</p>
-            <p className="text-3xl font-bold text-white mt-2">
+          <div className="rounded-xl p-6 bg-gray-50 border border-gray-200">
+            <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Packages Tracked</p>
+            <p className="text-3xl font-bold text-gray-900 mt-2">
               <Num>{packageCount}</Num>
             </p>
-            <p className="text-xs text-gray-500 mt-1">Across the GT ecosystem</p>
           </div>
-          <div className="bg-gray-900 rounded-xl p-6 border border-gray-800">
-            <p className="text-sm text-gray-400 uppercase tracking-wide">Latest Snapshot</p>
-            <p className="text-3xl font-bold text-white mt-2"><Var>{latestDate}</Var></p>
-            <p className="text-xs text-gray-500 mt-1">Data updated daily</p>
+          <div className="rounded-xl p-6 bg-gray-50 border border-gray-200">
+            <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Top Package</p>
+            <p className="text-xl font-bold text-gray-900 mt-2"><Var>{weeklyData[0]?.package ?? "—"}</Var></p>
+            <p className="text-sm text-gray-500 mt-0.5">
+              <Num>{weeklyData[0]?.downloads ?? 0}</Num> / week
+            </p>
           </div>
         </div>
       </T>
 
       {/* Top packages chart */}
-      <div className="bg-gray-900 rounded-xl p-6 border border-gray-800">
+      <section>
         <T>
-          <h2 className="text-lg font-semibold text-white mb-1">Top Packages by Weekly Downloads</h2>
-          <p className="text-sm text-gray-400 mb-4">7-day rolling download counts</p>
+          <h2 className="text-lg font-semibold text-gray-900 mb-1">Top Packages</h2>
+          <p className="text-sm text-gray-500 mb-4">Weekly downloads across the GT ecosystem</p>
         </T>
-        <TopPackagesBar data={latestData} />
-      </div>
-
-      {/* Treemap + Category breakdown side by side */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-gray-900 rounded-xl p-6 border border-gray-800">
-          <T>
-            <h2 className="text-lg font-semibold text-white mb-1">Ecosystem Overview</h2>
-            <p className="text-sm text-gray-400 mb-4">Download share by package</p>
-          </T>
-          <PackageTreemap data={latestData} />
+        <div className="rounded-xl p-6 bg-gray-50 border border-gray-200">
+          <TopPackagesBar data={weeklyData} />
         </div>
-        <div className="bg-gray-900 rounded-xl p-6 border border-gray-800">
-          <T>
-            <h2 className="text-lg font-semibold text-white mb-1">Downloads by Category</h2>
-            <p className="text-sm text-gray-400 mb-4">Core, framework, tooling, and internal packages</p>
-          </T>
-          <CategoryBreakdown data={latestData} />
-        </div>
-      </div>
+      </section>
 
-      {/* Package list by category */}
-      <div className="bg-gray-900 rounded-xl p-6 border border-gray-800">
+      {/* Category breakdown */}
+      <section>
         <T>
-          <h2 className="text-lg font-semibold text-white mb-4">All Packages</h2>
+          <h2 className="text-lg font-semibold text-gray-900 mb-1">By Category</h2>
+          <p className="text-sm text-gray-500 mb-4">Core, framework integrations, developer tools, and internal packages</p>
         </T>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {(Object.keys(catStats) as PackageCategory[]).map(cat => (
+        <div className="rounded-xl p-6 bg-gray-50 border border-gray-200">
+          <CategoryBreakdown data={weeklyData} />
+        </div>
+      </section>
+
+      {/* All packages grouped by category */}
+      <section>
+        <T>
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">All Packages</h2>
+        </T>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {(Object.keys(catStats) as PackageCategory[]).map((cat) => (
             <div key={cat}>
-              <h3 className="text-sm font-medium uppercase tracking-wide mb-3" style={{ color: categoryColors[cat] }}>
-                <Var>{categoryLabels[cat]}</Var>
+              <h3 className="text-xs font-semibold uppercase tracking-wide mb-3" style={{ color: categoryColors[cat] }}>
+                {categoryLabels[cat]}
               </h3>
-              <div className="space-y-2">
-                {latestData
-                  .filter(d => categorizePackage(d.package) === cat)
-                  .map(d => (
+              <div className="space-y-1">
+                {weeklyData
+                  .filter((d) => categorizePackage(d.package) === cat)
+                  .map((d) => (
                     <Link
                       key={d.package}
                       href={`/packages/${getPackageSlug(d.package)}`}
-                      className="flex items-center justify-between p-2 rounded-lg hover:bg-gray-800 transition-colors group"
+                      className="flex items-center justify-between py-1.5 px-2 rounded-md hover:bg-gray-50 transition-colors group"
                     >
-                      <span className="text-sm text-gray-300 group-hover:text-white truncate mr-2">
+                      <span className="text-sm text-gray-600 group-hover:text-gray-900 truncate mr-2">
                         {d.package}
                       </span>
-                      <span className="text-sm font-mono text-gray-500 group-hover:text-gray-300 whitespace-nowrap">
-                        <Num>{d.weekly_downloads}</Num>
+                      <span className="text-xs font-mono text-gray-400 group-hover:text-gray-600 whitespace-nowrap">
+                        <Num>{d.downloads}</Num>
                       </span>
                     </Link>
                   ))}
@@ -110,14 +101,7 @@ export default async function DashboardPage() {
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Disclaimer */}
-      <T>
-        <p className="text-center text-xs text-gray-600 py-4">
-          This is an example application built with General Translation to demonstrate internationalization. It is not a real service. Download data sourced from the npm registry.
-        </p>
-      </T>
+      </section>
     </div>
   );
 }

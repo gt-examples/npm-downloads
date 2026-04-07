@@ -1,68 +1,17 @@
 {
-  "044fc63ef567cf96": {
-    "c": [
-      {
-        "c": "Todos los paquetes",
-        "i": 2,
-        "t": "h1"
-      },
-      {
-        "c": "Explora todos los paquetes de General Translation en npm y sus recuentos de descargas semanales (media móvil de 7 días).",
-        "i": 3,
-        "t": "p"
-      }
-    ],
-    "i": 1,
-    "t": "div"
-  },
-  "04a2da67a52d561b": [
+  "12a7fc23a89d9696": [
     {
-      "c": "Resumen del ecosistema",
+      "c": "Descargas diarias",
       "i": 1,
       "t": "h2"
     },
     {
-      "c": "Proporción de descargas por paquete",
+      "c": "Últimos 30 días",
       "i": 2,
       "t": "p"
     }
   ],
-  "06466ab74ec512c5": [
-    {
-      "c": "Descargas por categoría",
-      "i": 1,
-      "t": "h2"
-    },
-    {
-      "c": "Paquetes principales, del framework, de herramientas y internos",
-      "i": 2,
-      "t": "p"
-    }
-  ],
-  "0d04247d863b482c": [
-    {
-      "c": "Comparación en paralelo",
-      "i": 1,
-      "t": "h2"
-    },
-    {
-      "c": "Descargas semanales (media móvil de 7 días) de los paquetes seleccionados",
-      "i": 2,
-      "t": "p"
-    }
-  ],
-  "1690eedb034bb6eb": {
-    "c": "semanal",
-    "i": 1,
-    "t": "p"
-  },
-  "29f0824614831f53": "Resumen",
-  "2dcebd8728fce57b": {
-    "c": "Número de descargas",
-    "i": 1,
-    "t": "h2"
-  },
-  "3450edc523972238": {
+  "191563156267d982": {
     "c": [
       {
         "c": [
@@ -79,11 +28,6 @@
             },
             "i": 4,
             "t": "p"
-          },
-          {
-            "c": "media móvil de 7 días",
-            "i": 6,
-            "t": "p"
           }
         ],
         "i": 2,
@@ -93,86 +37,82 @@
         "c": [
           {
             "c": "Posición en el ecosistema",
-            "i": 8,
+            "i": 7,
             "t": "p"
           },
           {
             "c": [
               "#",
               {
-                "i": 10,
-                "k": "_gt_n_10",
+                "i": 9,
+                "k": "_gt_n_9",
                 "v": "n"
               }
             ],
-            "i": 9,
+            "i": 8,
             "t": "p"
           },
           {
             "c": [
               "de ",
               {
-                "i": 12,
-                "k": "_gt_n_12",
+                "i": 11,
+                "k": "_gt_n_11",
                 "v": "n"
               },
               " paquetes"
             ],
-            "i": 11,
+            "i": 10,
             "t": "p"
           }
         ],
-        "i": 7,
+        "i": 6,
         "t": "div"
       },
       {
         "c": [
           {
             "c": "Cuota de descargas",
-            "i": 14,
+            "i": 13,
             "t": "p"
           },
           {
             "c": [
               {
-                "i": 16,
-                "k": "_gt_value_16",
+                "i": 15,
+                "k": "_gt_value_15",
                 "v": "v"
               },
               "%"
             ],
-            "i": 15,
-            "t": "p"
-          },
-          {
-            "c": "del ecosistema total",
-            "i": 17,
+            "i": 14,
             "t": "p"
           }
         ],
-        "i": 13,
+        "i": 12,
         "t": "div"
       },
       {
         "c": [
           {
             "c": "npm",
-            "i": 19,
+            "i": 17,
             "t": "p"
           },
           {
             "c": "Ver en npm →",
-            "i": 20,
+            "i": 18,
             "t": "a"
           }
         ],
-        "i": 18,
+        "i": 16,
         "t": "div"
       }
     ],
     "i": 1,
     "t": "div"
   },
+  "29f0824614831f53": "Resumen",
   "38e4d543f8188e9c": {
     "d": {
       "b": {
@@ -208,44 +148,25 @@
     "t": "p"
   },
   "4353ea13d85e71e4": "Paquetes",
-  "45535dd7111cc2e2": [
-    {
-      "c": "Paquetes principales por descargas semanales",
-      "i": 1,
-      "t": "h2"
-    },
-    {
-      "c": "Recuento de descargas con media móvil de 7 días",
-      "i": 2,
-      "t": "p"
-    }
-  ],
   "4a214a7f58a5669e": "← Todos los paquetes",
   "4dbd33a978fc6875": {
     "c": "Seleccionar paquetes",
     "i": 1,
     "t": "h2"
   },
-  "652f628b0b2e4367": {
-    "c": [
-      "En comparación con el paquete principal (",
-      {
-        "i": 2,
-        "k": "_gt_value_2",
-        "v": "v"
-      },
-      ": ",
-      {
-        "i": 3,
-        "k": "_gt_n_3",
-        "v": "n"
-      },
-      " descargas semanales)"
-    ],
-    "i": 1,
-    "t": "p"
-  },
-  "6aadcea5816924b5": {
+  "59c72134419f596e": [
+    {
+      "c": "Comparación en paralelo",
+      "i": 1,
+      "t": "h2"
+    },
+    {
+      "c": "Descargas semanales de los paquetes seleccionados",
+      "i": 2,
+      "t": "p"
+    }
+  ],
+  "6c0afd794c3f53f0": {
     "c": [
       {
         "c": [
@@ -262,11 +183,6 @@
             },
             "i": 4,
             "t": "p"
-          },
-          {
-            "c": "Media móvil de 7 días",
-            "i": 6,
-            "t": "p"
           }
         ],
         "i": 2,
@@ -275,51 +191,53 @@
       {
         "c": [
           {
-            "c": "Paquetes monitorizados",
-            "i": 8,
+            "c": "Paquetes rastreados",
+            "i": 7,
             "t": "p"
           },
           {
             "c": {
-              "i": 10,
-              "k": "_gt_n_10",
+              "i": 9,
+              "k": "_gt_n_9",
               "v": "n"
             },
-            "i": 9,
-            "t": "p"
-          },
-          {
-            "c": "En todo el ecosistema GT",
-            "i": 11,
+            "i": 8,
             "t": "p"
           }
         ],
-        "i": 7,
+        "i": 6,
         "t": "div"
       },
       {
         "c": [
           {
-            "c": "Último registro",
-            "i": 13,
+            "c": "Paquete principal",
+            "i": 11,
             "t": "p"
           },
           {
             "c": {
-              "i": 15,
-              "k": "_gt_value_15",
+              "i": 13,
+              "k": "_gt_value_13",
               "v": "v"
             },
-            "i": 14,
+            "i": 12,
             "t": "p"
           },
           {
-            "c": "Datos actualizados a diario",
-            "i": 16,
+            "c": [
+              {
+                "i": 15,
+                "k": "_gt_n_15",
+                "v": "n"
+              },
+              " por semana"
+            ],
+            "i": 14,
             "t": "p"
           }
         ],
-        "i": 12,
+        "i": 10,
         "t": "div"
       }
     ],
@@ -348,26 +266,61 @@
     "i": 1,
     "t": "div"
   },
-  "9741e56a7c387789": {
-    "c": "Esta es una aplicación de ejemplo creada con General Translation para mostrar la internacionalización. No es un servicio real. Los datos de descargas provienen del registro de npm.",
-    "i": 1,
-    "t": "p"
-  },
+  "8e1fca168477965a": [
+    {
+      "c": "Por categoría",
+      "i": 1,
+      "t": "h2"
+    },
+    {
+      "c": "Núcleo, integraciones con frameworks, herramientas para desarrolladores y paquetes internos",
+      "i": 2,
+      "t": "p"
+    }
+  ],
   "a42c3f8ae084f3f5": "Comparar",
   "a73dfb65df7f32d7": {
     "c": "Paquetes relacionados",
     "i": 1,
     "t": "h2"
   },
+  "a7f26e30b23c8656": {
+    "c": "por semana",
+    "i": 1,
+    "t": "p"
+  },
   "b00ba97fa1a6b727": "Panel de descargas de npm de GT | General Translation",
+  "d8b32b8982a1c976": [
+    {
+      "c": "Paquetes principales",
+      "i": 1,
+      "t": "h2"
+    },
+    {
+      "c": "Descargas semanales en todo el ecosistema de GT",
+      "i": 2,
+      "t": "p"
+    }
+  ],
   "e9861087ddd668f8": {
     "c": "Descargas de npm",
     "i": 1,
     "t": "span"
   },
-  "fa1958384dac1270": {
-    "c": "Esta es una aplicación de ejemplo creada con General Translation para mostrar la internacionalización. No es un servicio real.",
+  "e998f2ccd39f54f5": {
+    "c": [
+      {
+        "c": "Todos los paquetes",
+        "i": 2,
+        "t": "h1"
+      },
+      {
+        "c": "Explora todos los paquetes npm de General Translation y su recuento de descargas semanales.",
+        "i": 3,
+        "t": "p"
+      }
+    ],
     "i": 1,
-    "t": "p"
+    "t": "div"
   }
 }
